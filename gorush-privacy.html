@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GoRush Privacy Policy</title>
+  <style>
+    body { margin: 0; color: #172234; font: 16px/1.65 system-ui, sans-serif; }
+    main { max-width: 44rem; margin: auto; padding: 3rem 1.4rem 5rem; overflow-wrap: anywhere; }
+    header { border-bottom: 1px solid #dfe6ef; padding-bottom: 1.4rem; margin-bottom: 1.6rem; }
+    header strong { color: #0566dc; font-size: 1.2rem; }
+    h1 { margin: .55rem 0; font-size: clamp(2rem, 6vw, 2.6rem); letter-spacing: -.04em; line-height: 1.2; }
+    h2 { font-size: 1.25rem; letter-spacing: -.02em; margin: 2rem 0 .45rem; }
+    p { margin: 0 0 .9rem; }
+    time { color: #526179; font-size: .9rem; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <strong>GoRush</strong>
+    <h1>Privacy Policy</h1>
+    <time datetime="2026-12-31">Last updated December 31, 2026</time>
+  </header>
+  <p>This policy covers the GoRush Chrome extension and its use of the Copass sign-in service at <strong>copass-connect.0day.blue</strong>. GoRush lets you sign in to managed accounts that an administrator has authorized you to use.</p>
+
+  <h2>Connecting this browser</h2>
+  <p>When you connect an account, GoRush sends your invitation code and the installation label “Chrome” to Copass over HTTPS. Copass checks the invitation and returns an authorization token and identifiers for this browser’s access. GoRush uses the token to retrieve your authorized accounts, request signatures and revoke access.</p>
+
+  <h2>What happens when you sign in</h2>
+  <p>GoRush loads a list of supported site identifiers from Copass when its background worker starts. It runs on HTTPS pages so it can recognize passkey requests. With WebAuthn Hook enabled, it checks the requested site identifier locally before looking up eligible accounts. It does not send a list of the pages you visit to Copass.</p>
+  <p>If one account matches, GoRush can request a signature automatically. If several match, you choose one. GoRush sends Copass the browser authorization token, site origin, relying party ID, challenge, allowed credential IDs and any supported verification or WebAuthn extension parameters supplied by the site. These may include inputs for deriving a site-specific secret.</p>
+  <p>Copass checks the authorization and signs the challenge. GoRush returns the signed response, including credential information and any requested extension results, to the requesting site. The site decides whether to sign you in. The managed passkey’s private signing key stays on the service.</p>
+
+  <h2>What stays in Chrome</h2>
+  <p>GoRush uses local extension storage for your WebAuthn Hook setting, authorization tokens, grant and credential identifiers, and cached account details. These details may include an account name or email address, site identifier, origin and passkey availability. GoRush reuses cached account details for up to 24 hours. Older entries may remain until refreshed or removed.</p>
+
+  <h2>Who processes the data</h2>
+  <p>Copass processes account and authentication data to provide and secure managed sign-in. Authorized administrators can review account access, invitation redemptions and signing events. Cloudflare routes service traffic and may process network information such as IP addresses and request metadata to deliver and protect the service.</p>
+  <p>Service records may include timestamps, account names, device and credential identifiers, site origins, request paths, response status, timing and reasons for denied requests. These records support access management, security reviews and troubleshooting. The extension does not sell user data or use it for advertising.</p>
+  <p>GoRush’s use and transfer of information received from Google APIs follows the Chrome Web Store User Data Policy, including its Limited Use requirements.</p>
+
+  <h2>Retention and your controls</h2>
+  <p>Turn off <strong>WebAuthn Hook</strong> to stop GoRush from handling passkey requests. This leaves your connected accounts in place. To disconnect an account, select its trash icon and confirm removal. Once revocation succeeds, GoRush removes the corresponding authorization and cached account details from this browser.</p>
+  <p>Uninstalling GoRush clears its local extension storage. Uninstalling alone does not revoke server-side access. Removing browser access does not delete the managed passkey or historical records. Copass retains managed credentials until the administrator permanently deletes them. Revoked grants, audit records and service logs may remain for access history, security and troubleshooting. The extension does not set a fixed deletion period for those records.</p>
+
+  <h2>Questions and deletion requests</h2>
+  <p>For access, correction or deletion requests about a managed account, contact the administrator who issued your invitation. For questions about the extension, use the developer contact on the GoRush Chrome Web Store listing. Never include an invitation code, token or private key in a support request.</p>
+</main>
+</body>
+</html>
